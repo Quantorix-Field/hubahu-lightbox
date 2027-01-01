@@ -107,9 +107,12 @@ async function start() {
     const s = ease(0.08, 0.5, p), z = ease(0.58, 0.9, p);
 
     const a = camera.aspect, wide = a > 1.15;
-    const d = Math.max(13, 7.6 / (0.728 * a));
-    camera.position.z = d * (1 - 0.16 * z);
-    stack.position.set(wide ? d * 0.364 * a * 0.4 * (1 - 0.48 * z) : 0, wide ? 0 : -d * 0.1, 0);
+    const spreadD = wide ? Math.max(17.5, 16 / (0.728 * a)) : Math.max(22.5, 9.2 / (0.728 * a));
+    const stackD = wide ? Math.max(14, 14.4 / (0.728 * a)) : Math.max(16, 7.2 / (0.728 * a));
+    const d = (spreadD * (1 - s) + stackD * s) * (1 - (wide ? 0.14 : 0.05) * z);
+    const halfH = d * 0.364, halfW = halfH * a;
+    camera.position.z = d;
+    stack.position.set(wide ? halfW * (0.43 - 0.015 * z) : 0, wide ? -halfH * (0.14 * (1 - s)) : -halfH * (0.34 - 0.14 * s), 0);
     const active = Math.abs(ptr.x) <= 1 && !still;
     stack.rotation.y = active ? ptr.x * 0.1 : 0;
     stack.rotation.x = active ? -ptr.y * 0.06 : 0;
