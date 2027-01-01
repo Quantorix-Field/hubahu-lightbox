@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hubahu | One letter can cost a form</title>
+<link href="https://fonts.googleapis.com/css2?family=Besley:wght@700;800&family=Courier+Prime:wght@700&family=DM+Sans:wght@400;500&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+</head>
+<body>
+<header>
+  <a class="logo" href="#">Hubahu <span lang="hi">हूबहू</span></a>
+  <a class="btn" href="#check">Check my documents</a>
+</header>
+
+<main>
+  <section id="story">
+    <div class="stage">
+      <canvas id="scene" role="img" aria-label="Three specimen documents stacking. One is missing a letter."></canvas>
+      <div id="lamp" aria-hidden="true"></div>
+      <div class="beat on">
+        <h1>Read these two names.</h1>
+        <p>Priya Kumari. Priya Kumar. Scroll, and hold her papers to the light.</p>
+      </div>
+      <div class="beat">
+        <h2>Stacked, they should read as one.</h2>
+        <p>What matches turns solid. What doesn’t stays pale.</p>
+      </div>
+      <div class="beat">
+        <h2>One letter is missing.</h2>
+        <p>Move your lamp over the gap. Touch works too.</p>
+      </div>
+      <a class="skip" href="#check">Skip the story</a>
+    </div>
+  </section>
+
+  <section id="check">
+    <h2>Check yours before the counter does.</h2>
+    <ol>
+      <li>Photograph your documents.</li>
+      <li>See what disagrees.</li>
+      <li>Get the route to fix it.</li>
+    </ol>
+    <p>The names here are made up. The checker is being built.</p>
+  </section>
+</main>
+<script type="module" src="js/lightbox.js"></script>
+</body>
+</html>
