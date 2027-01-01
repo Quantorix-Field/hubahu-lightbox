@@ -125,6 +125,8 @@ async function start() {
       m.material.opacity = 1 - 0.45 * s;
     });
 
+    stack.updateMatrixWorld();
+    camera.updateMatrixWorld();
     const v = front.localToWorld(new THREE.Vector3(gx, gy, 0)).project(camera);
     const near = clamp(1.6 - Math.hypot((ptr.x - v.x) * a, ptr.y - v.y) * 4);
     lift += (Math.max(z, near) - lift) * 0.1;
