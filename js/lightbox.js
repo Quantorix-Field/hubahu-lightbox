@@ -129,7 +129,7 @@ async function start() {
     camera.updateMatrixWorld();
     const v = front.localToWorld(new THREE.Vector3(gx, gy, 0)).project(camera);
     const near = clamp(1.6 - Math.hypot((ptr.x - v.x) * a, ptr.y - v.y) * 4);
-    lift += (Math.max(z, near) - lift) * 0.1;
+    lift += (Math.max(z, near) - lift) * (still ? 1 : 0.1);
     letter.position.set(gx, gy, 0.15 + lift * 1.6);
     letter.scale.setScalar(0.001 + lift * 1.25);
     letter.rotation.y = lift * (0.6 + (still ? 0 : Math.sin(t / 900) * 0.25));
