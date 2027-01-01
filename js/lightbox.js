@@ -18,7 +18,8 @@ async function start() {
     document.fonts.load('40px "DM Sans"')
   ]).catch(() => {});
 
-  renderer.setPixelRatio(Math.min(devicePixelRatio, innerWidth < 800 ? 1.5 : 2));
+  const gl = renderer.getContext();
+  const maxDim = Math.min(gl.getParameter(gl.MAX_TEXTURE_SIZE), gl.getParameter(gl.MAX_RENDERBUFFER_SIZE));
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 100);
   const key = new THREE.DirectionalLight(0xffffff, 2);
@@ -74,6 +75,7 @@ async function start() {
   const ptr = new THREE.Vector2(9, 9);
   const point = e => {
     const r = canvas.getBoundingClientRect();
+    if (!r.width || !r.height) return;
     const x = e.clientX - r.left, y = e.clientY - r.top;
     ptr.set(x / r.width * 2 - 1, 1 - y / r.height * 2);
     lamp.style.transform = `translate(${x}px, ${y}px)`;
@@ -83,8 +85,12 @@ async function start() {
   stage.addEventListener("pointerdown", point);
 
   const resize = () => {
-    renderer.setSize(stage.clientWidth, stage.clientHeight, false);
-    camera.aspect = stage.clientWidth / stage.clientHeight;
+    const w = stage.clientWidth, h = stage.clientHeight;
+    if (!w || !h) return;
+    const dpr = Math.min(devicePixelRatio, innerWidth < 800 ? 1.5 : 2, maxDim / Math.max(w, h));
+    renderer.setPixelRatio(dpr);
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
     camera.updateProjectionMatrix();
   };
   new ResizeObserver(resize).observe(stage);
